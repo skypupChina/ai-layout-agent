@@ -1,0 +1,28 @@
+# —— 本地会话记忆手册 / 私有中间成果（不公开，不进提交）——
+soul.md
+_lceda_cli/
+ai_router/
+
+# —— 客户工程 / 私有 .eprj3（按约定不开源；公开示例请用脱敏副本）——
+*.eprj3
+*/pcb/
+*/sch/
+*/exports*/
+evidence/
+
+# —— 本地模型权重与大文件 ——
+models/*.gguf
+models/*.bin
+*.bak
+
+# —— Python / Node ——
+__pycache__/
+*.pyc
+node_modules/
+venv/
+.env
+
+# —— 编辑器/系统临时 ——
+.vscode/
+.DS_Store
+Thumbs.db

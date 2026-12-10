@@ -1,0 +1,10 @@
+# AiLayoutAgent 依赖（Python）
+#
+# Agent 宿主：Deepseek Harness (DSH) —— CLI bridge 由 DSH 提供，见 docs/01
+# 模型接入：
+#   Deepseek V4.1 Flash（API）→ openai 兼容客户端
+#   Qwen4-35B-A3B（qwen4 35b，本地部署）→ llama.cpp / GGUF
+
+openai>=1.30            # API 阶段（Deepseek）
+llama-cpp-python        # 本地小模型推理（Qwen4-35B-A3B）
+click>=8                 # CLI 入口
