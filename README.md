@@ -85,6 +85,8 @@ ai-layout-agent/
 ├── src/
 │   ├── agent/main.py          # CLI 入口：原理图+布局 → 布线 → DRC
 │   ├── cli_bridge/lceda.py    # lceda-pro open/invoke/session 封装
+│   │   └── steps/             # 公开 JS 步骤（probe / drc_read / netlist_dump）
+│   ├── router/                # 自研布线器公开实现（脱敏；build.ps1 + autoroute_entry.js + src/*）
 │   ├── models/
 │   │   ├── local_model.py     # Qwen4-35B-A3B 本地部署接入（主形态）
 │   │   └── api_model.py       # Deepseek V4.1 Flash API（前期打磨）
@@ -99,6 +101,7 @@ ai-layout-agent/
 | T1 | 555 呼吸灯板端到端 | `tests/test_01_555呼吸灯板.md` | 从一句提示词生成可下单工程，网表/飞线/DRC 全绿 |
 | T2 | Demo 六层板回归 | `tests/test_02_Demo回归.py` | 重跑后与基线逐项一致（319 / 1688±1 / 838孔 / DRC 0） |
 | T3 | 增量重布线 | `tests/test_03_增量改版.md` | 挪动器件/改原理图后快速 relayout，DRC 仍 0 |
+| T4 | Demo2（PX4F407Mini）回归 | `tests/test_04_Demo2回归.py` | 2 层板自研布线器确定性：587段 / 140孔 / DRC 0；USB DP/DM 差 0.6 mil |
 
 > 安装步骤、运行命令与每个案例的预期输出见各测试文件及 `docs/目标验收表.md`。
 
@@ -111,4 +114,4 @@ ai-layout-agent/
 
 ---
 
-*最后更新：2026-12-10 · 报名立项版（聚焦过程与方法）*
+*最后更新：2026-12-12 · Demo2（PX4F407Mini）成果 + 自研布线器公开实现迁入；T4 回归案例加入*
