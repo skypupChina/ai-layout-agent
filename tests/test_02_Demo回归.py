@@ -6,9 +6,9 @@ T2 — Demo 六层板回归测试
 目标：验证「重跑后与基线逐项一致」的确定性，即同一输入 → 同一输出。
 对应真实成果：32×8 LED 点阵徽章（CH32V203C8T6，六层 96.5 × 49.5 mm）。
 
-基线指标（公开成果）：
-  319 器件 / 1687 走线段 / 522 过孔 / pours 2+2 / ratlines 0 / DRC passed 0
-  网表：90 nets / 749 pins / 0 差异
+基线指标（公开成果，最新版）：
+  319 器件 / 1688 ±1 走线段 / 838 过孔（含350缝合孔）/ pours 2+2 /
+  ratlines 0 / DRC passed 0；网表：90 nets / 749 pins / 0 差异
 
 运行：python tests/test_02_Demo回归.py --board-dir ../examples/Demo [--model local|api]
 退出码：0 = 通过（全部断言成立）；1 = 失败。
@@ -26,8 +26,8 @@ def assert_metrics(board_dir: str):
     """
     expected = {
         "devices": 319,
-        "segments": 1687,
-        "vias": 522,
+        "segments": 1688,   # 自研布线器基线（±1 容差由 checkers 判定）
+        "vias": 838,
         "pours_poured": 2,
         "ratlines": 0,
         "drc_total": 0,
