@@ -79,6 +79,7 @@ lceda-pro session close --session <S> --destroy                  # 收尾必做
 ```
 ai-layout-agent/
 ├── README.md                  # 本文件：过程与使用方法（含参赛话题）
+├── HANDOFF.md                 # 新会话启动手册（公开版交接：基线/纪律/待办）
 ├── docs/
 │   ├── 目标验收表.md          # 立项 ↔ 验收对照
 │   └── 开发记录.md            # Commit/PR 连续日志纪律
