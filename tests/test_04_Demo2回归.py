@@ -6,10 +6,11 @@ T4 — Demo2 / PX4F407Mini 回归测试
 目标：验证「自研布线器在 2 层板 + 0.5mm QFP 上的确定性」——重跑后与基线逐项一致。
 对应真实成果：PX4F407Mini V1.8 副本（APM32F407RGT6，2 层 33.78 × 24.13 mm）。
 
-基线指标（公开成果，v1.5 / 2026-12-14 重布收口）：
-  82 器件 / 515 走线段 / 154 过孔（含30缝合孔）/ pours 2+2 /
+基线指标（公开成果，v1.9b / 2026-12-20 重布收口）：
+  82 器件 / 588 走线段 / 154 过孔（含20缝合孔）/ pours 2+2 /
   ratlines 0 / DRC passed 0 / 死桩 0；网表：63 nets / 203 pins；
-  USB DP/DM avgDist 22.3 mil、同层率 0.969；真实等长 455.4 : 454.4（差 0.9，公差 10）。
+  USB DP/DM avgDist 22.3 mil、同层率 0.969；真实等长 455.4 : 456.3（差 0.9，公差 10）；
+  90° 拐角 0（45° 折 302）。
 
 运行：python tests/test_04_Demo2回归.py --board-dir ../examples/Demo2 [--model local|api]
 退出码：0 = 通过；1 = 失败。
@@ -27,8 +28,8 @@ def assert_metrics(board_dir: str):
     """
     expected = {
         "devices": 82,
-        "segments": 515,   # v1.5：signal-first + GND 普通网布线（旧 587 为历史对照）
-        "vias": 154,       # 124 布线/扇出 + 30 GND 缝合孔
+        "segments": 588,   # v1.9b：45° 约束 + 电源短桩加粗后清空重跑（旧 515 为历史对照）
+        "vias": 154,       # 134 布线/扇出 + 20 GND 缝合孔
         "pours_poured": 2,
         "ratlines": 0,
         "drc_total": 0,
