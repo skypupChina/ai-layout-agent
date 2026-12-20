@@ -6,7 +6,7 @@
 ## 项目
 
 32×8 红色 LED 点阵徽章，主控 CH32V203C8T6，六层板 **96.5 × 49.5 mm**。
-由本地 Qwen4-35B-A3B（qwen4 35b）驱动的 Agent + 嘉立创 EDA CLI 完成全部 Layout。
+由本地 Ornith-1.5-35B-A3B（ornith-1.5 35b a3b，Q4_K_M 量化）驱动的 Agent + 嘉立创 EDA CLI 完成全部 Layout。
 
 ## 终态指标（自研布线器 v1.9b，2026-12-20 收口）
 

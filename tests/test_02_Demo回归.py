@@ -53,7 +53,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--board-dir", default="../examples/Demo")
     ap.add_argument("--model", choices=["local", "api"], default="local",
-                    help="用本地 Qwen4-35B-A3B（qwen4 35b，默认）还是 Deepseek API")
+                    help="用本地 Ornith-1.5-35B-A3B（ornith-1.5 35b a3b，默认）还是 Deepseek API")
     args = ap.parse_args()
 
     failures = assert_metrics(args.board_dir)

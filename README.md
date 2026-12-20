@@ -1,8 +1,8 @@
-# AiLayoutAgent — 本地 Qwen4-35B-A3B 驱动的 PCBA Layout（过程与使用方法）
+# AiLayoutAgent — 本地 Ornith-1.5-35B-A3B 驱动的 PCBA Layout（过程与使用方法）
 
 > 🏁 参赛话题：`#嘉立创EDA AI生态热身赛`
 
-本仓库分享的是 **「使用本地部署的 Qwen4-35B-A3B 大模型，调用既有中间成果，
+本仓库分享的是 **「使用本地部署的 Ornith-1.5-35B-A3B 大模型，调用既有中间成果，
 实现 PCBA Layout」的过程与方法**——即一套可照抄的工作流与命令序列。
 
 > ⚠️ **分享边界**：本仓库只公开「过程与使用方法」。中间成果文档本身
@@ -13,7 +13,7 @@
 
 ## 1. 一句话简介
 
-用**本地免费部署的 Qwen4-35B-A3B**（qwen4 35b）大模型读懂嘉立创 EDA `.eprj3` 工程，
+用**本地免费部署的 Ornith-1.5-35B-A3B**（ornith-1.5 35b a3b）大模型读懂嘉立创 EDA `.eprj3` 工程，
 调用既有中间成果与 `lceda-pro` CLI，完成「原理图 → 布局 → 布线 → DRC → 制造文件」的
 PCBA Layout 闭环。每次微调原理图或挪动器件后即可快速重新 Layout。
 
@@ -30,7 +30,7 @@ PCBA Layout 闭环。每次微调原理图或挪动器件后即可快速重新 L
 |---|---|
 | 嘉立创 EDA Pro + `lceda-pro` CLI | ≥ 4.1.x，半离线模式；CLI 提供 open / invoke / session |
 | Agent 宿主 Deepseek Harness (DSH) | 编排调用 CLI 与本地模型 |
-| **Qwen4-35B-A3B（qwen4 35b）** | 本地部署（GGUF / llama.cpp），主运行形态 |
+| **Ornith-1.5-35B-A3B（ornith-1.5 35b a3b，Q4_K_M 量化）** | 本地部署（GGUF / llama.cpp），主运行形态 |
 
 ## 4. PCBA Layout 过程与使用方法
 
@@ -56,7 +56,7 @@ lceda-pro invoke --session <S> --code-file '<step.js>'           # 执行一步�
 lceda-pro session close --session <S> --destroy                  # 收尾必做
 ```
 
-**提示词模板（`src/agent/prompts/`）**：把「产品构想 / 改版指令」喂给 Qwen4-35B-A3B，
+**提示词模板（`src/agent/prompts/`）**：把「产品构想 / 改版指令」喂给 Ornith-1.5-35B-A3B，
 由模型生成布线方案，再经 CLI bridge 落板。
 
 ## 5. 模型接入
@@ -64,7 +64,7 @@ lceda-pro session close --session <S> --destroy                  # 收尾必做
 | 阶段 | 厂商/模型 | 版本 | 说明 |
 |---|---|---|---|
 | 前期（功能完善） | Deepseek V4.1 Flash（API，付费） | — | 打磨流程、生成中间成果 |
-| **后期（主运行形态）** | **Qwen4-35B-A3B（qwen4 35b，本地免费部署）** | — | 调用中间成果实现 Layout |
+| **后期（主运行形态）** | **Ornith-1.5-35B-A3B（ornith-1.5 35b a3b，Q4_K_M 量化，资源占用更少）** | — | 调用中间成果实现 Layout |
 
 > 计划接入厂商：Deepseek。按赛事要求提供可复现的运行记录与测试样例。
 
@@ -90,7 +90,7 @@ ai-layout-agent/
 │   │   └── steps/             # 公开 JS 步骤（probe / drc_read / netlist_dump）
 │   ├── router/                # 自研布线器公开实现（脱敏；build.ps1 + autoroute_entry.js + src/*）
 │   ├── models/
-│   │   ├── local_model.py     # Qwen4-35B-A3B 本地部署接入（主形态）
+│   │   ├── local_model.py     # Ornith-1.5-35B-A3B 本地部署接入（主形态）
 │   │   └── api_model.py       # Deepseek V4.1 Flash API（前期打磨）
 ├── tests/                     # ≥3 个验证案例（见 §8）
 └── examples/                  # 脱敏示例工程

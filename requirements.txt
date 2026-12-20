@@ -3,8 +3,8 @@
 # Agent 宿主：Deepseek Harness (DSH) —— CLI bridge 由 DSH 提供，见 docs/01
 # 模型接入：
 #   Deepseek V4.1 Flash（API）→ openai 兼容客户端
-#   Qwen4-35B-A3B（qwen4 35b，本地部署）→ llama.cpp / GGUF
+#   Ornith-1.5-35B-A3B（ornith-1.5 35b a3b，Q4_K_M 量化本地部署）→ llama.cpp / GGUF
 
 openai>=1.30            # API 阶段（Deepseek）
-llama-cpp-python        # 本地小模型推理（Qwen4-35B-A3B）
+llama-cpp-python        # 本地小模型推理（Ornith-1.5-35B-A3B，Q4_K_M 量化）
 click>=8                 # CLI 入口

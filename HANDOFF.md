@@ -8,7 +8,7 @@
 
 ## 1. 项目一句话
 
-用本地部署的 **Qwen4-35B-A3B（qwen4 35b）** 驱动嘉立创 EDA 专业版 `lceda-pro` CLI，
+用本地部署的 **Ornith-1.5-35B-A3B（ornith-1.5 35b a3b，Q4_K_M 量化）** 驱动嘉立创 EDA 专业版 `lceda-pro` CLI，
 完成「原理图 + 布局 → 布线 → 铺铜 + 缝合孔 → DRC → 制造文件」的 PCBA Layout 闭环；
 本仓库公开**脱敏后的编排 / CLI 桥接 / 自研布线器 / 测试用例与渲染图**。
 
@@ -45,7 +45,7 @@ ai-layout-agent/
 │   ├── cli_bridge/       # lceda-pro 封装 + 公开 JS 步骤（steps/）
 │   ├── router/           # 自研布线器脱敏实现（ai_00..06 + build.ps1 + entry）
 │   ├── checkers/         # 网表 diff / 布局审计 / DRC 口径（待补全）
-│   └── models/           # 本地 Qwen4-35B-A3B / API 接入
+│   └── models/           # 本地 Ornith-1.5-35B-A3B / API 接入
 ├── tests/                # T1–T4 验证案例
 └── examples/             # 脱敏示例（Demo / Demo2 渲染图与指标）
 ```

@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """本地小模型接入（占位骨架）—— 主运行形态。
 
-厂商：Qwen4-35B-A3B（qwen4 35b，本地免费部署）
+厂商：Ornith-1.5-35B-A3B（ornith-1.5 35b a3b，Q4_K_M 量化，资源占用更少）
 推理后端：llama.cpp / GGUF（见 requirements.txt）
 
 目标：把「读工程 → 出布线方案」的推理成本收敛到本机，不依赖付费 API。
@@ -10,7 +10,7 @@
 
 
 class LocalModel:
-    def __init__(self, model_path: str = "models/qwen4-35b-a3b.gguf", **kw):
+    def __init__(self, model_path: str = "models/ornith-1.5-35b-a3b-Q4_K_M.gguf", **kw):
         self.model_path = model_path
 
     def generate_layout_plan(self, prompt: str) -> dict:

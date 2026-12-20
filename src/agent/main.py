@@ -20,7 +20,7 @@ def main():
     ap.add_argument("--task", required=True, help="产品构想 / 改版指令（一句话）")
     ap.add_argument("--board-dir", default="examples/555呼吸灯板")
     ap.add_argument("--model", choices=["local", "api"], default="local",
-                    help="local=Qwen4-35B-A3B（qwen4 35b）；api=Deepseek V4.1 Flash")
+                    help="local=Ornith-1.5-35B-A3B（ornith-1.5 35b a3b，Q4_K_M 量化）；api=Deepseek V4.1 Flash")
     args = ap.parse_args()
 
     board_dir = Path(args.board_dir)
