@@ -99,6 +99,40 @@ AI.geomBBox = function (g) {
 	return g;
 };
 
+// ---- 板框真实形状（AI.board.outline，原始板坐标）→ 平移后多边形 + 点到边界的距离 ----
+AI.outlineShifted = function () {
+	if (AI._outline !== undefined) return AI._outline;
+	const o = (AI.board && AI.board.outline) || null;
+	if (!o || o.length < 3) { AI._outline = null; return null; }
+	const OX = AI.board.x0 || 0, OY = AI.board.y0 || 0;
+	AI._outline = o.map(function (p) { return [p[0] - OX, p[1] - OY]; });
+	return AI._outline;
+};
+
+// { inside, d }：d = 点到板框边界的最小距离（mil）
+AI.outlineDist = function (x, y) {
+	const P = AI.outlineShifted();
+	if (!P) {
+		const W = AI.board.w, H = AI.board.h;
+		return { inside: (x >= 0 && y >= 0 && x <= W && y <= H), d: Math.min(x, y, W - x, H - y) };
+	}
+	let inside = false, best = Infinity;
+	for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
+		const xi = P[i][0], yi = P[i][1], xj = P[j][0], yj = P[j][1];
+		const d = AI.geom.pSeg(x, y, xi, yi, xj, yj);
+		if (d < best) best = d;
+		// 射线法判内外
+		if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+	}
+	return { inside: inside, d: best };
+};
+
+// 铜边缘到板框的净空（>0 合法）。x,y = 圆心/线心，half = 半径/半线宽
+AI.edgeClear = function (x, y, half) {
+	const r = AI.outlineDist(x, y);
+	return (r.inside ? r.d : -r.d) - half;
+};
+
 // 主检查入口
 AI.check = function (model, opt) {
 	const o = opt || {};
@@ -234,18 +268,27 @@ AI.check = function (model, opt) {
 	}
 	res.checked.viaVia = n;
 
-	// 7) 板边
+	// 7) 板边（按板框真实多边形，不用外接矩形）
 	n = 0;
 	for (let i = 0; i < tracks.length; i++) {
 		const T = tracks[i], hw = (T.w || 6) / 2;
-		const e = Math.min(T.x1, T.x2, W - T.x1, W - T.x2, T.y1, T.y2, H - T.y1, H - T.y2) - hw;
+		let e = Infinity;
+		const len = Math.abs(T.x2 - T.x1) + Math.abs(T.y2 - T.y1);
+		const steps = Math.max(1, Math.ceil(len / 5));
+		for (let s = 0; s <= steps; s++) {
+			const t = s / steps;
+			const ee = AI.edgeClear(T.x1 + (T.x2 - T.x1) * t, T.y1 + (T.y2 - T.y1) * t, hw);
+			if (ee < e) e = ee;
+		}
 		n++;
 		bump('edgeTrack', e - R.edgeTrack, { a: T.net, layer: T.layer, at: [T.x1, T.y1] });
 	}
 	for (let i = 0; i < vias.length; i++) {
-		const V = vias[i], vr = (V.d || 20) / 2;
-		const e = Math.min(V.x, W - V.x, V.y, H - V.y) - vr;
-		bump('edgeVia', e - R.edgeTrack, { a: V.net, at: [V.x, V.y] });
+		const V = vias[i], vr = (V.d || 20) / 2, hr = (V.h || 12) / 2;
+		const eCopper = AI.edgeClear(V.x, V.y, vr);
+		const eHole = AI.edgeClear(V.x, V.y, hr);
+		bump('edgeVia', eCopper - R.edgeTrack, { a: V.net, at: [V.x, V.y] });
+		bump('edgeHole', eHole - R.edgeHole, { a: V.net, at: [V.x, V.y] });
 	}
 	res.checked.edge = n;
 	return res;
